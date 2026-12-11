@@ -202,6 +202,30 @@ const UMKM = [
       { id: "p2", nama: "Popok MamyPoko Pants M54", desk: "Tidak Gembung, ukuran M (7–12 kg), isi 54 pcs.", harga: 67000, foto: "nabila-2.jpg" },
       { id: "p3", nama: "Popok MamyPoko Pants S56", desk: "X-tra Kering, ukuran S (4–8 kg), isi 56 pcs.", harga: 56000, foto: "nabila-3.jpg" }
     ]
+  },
+  {
+    id: "dapoer-mukhasyah",
+    kode: "DM",
+    nama: "Dapoer Mukhasyah",
+    ket: "Brownies dan bolu panggang buatan rumahan.",
+    logo: "",
+    wa: "6285602508687",
+    biayaLain: { label: "Biaya layanan", nilai: 0 },
+    rekening: [
+      { bank: "BCA", noRek: "8715187503", atasNama: "Ari Wahyu P" },
+      { bank: "ShopeePay", noRek: "085771984195", atasNama: "" }
+    ],
+    qris: "",
+    petunjuk: [
+      "Transfer sesuai total pada nota ke salah satu rekening atau ShopeePay di bawah.",
+      "Simpan bukti pembayaran.",
+      "Tekan tombol Kirim ke WhatsApp, lalu lampirkan bukti pembayaran."
+    ],
+    produk: [
+      { id: "p1", nama: "Fudgy Brownies", desk: "Brownies fudgy dengan topping almond dan keju parut.", harga: 45000, foto: "dapoer-1.jpg" },
+      { id: "p2", nama: "Bolu Keju Panggang", desk: "Bolu panggang lembut dengan keju dan choco chip.", harga: 35000, foto: "dapoer-2.jpg" },
+      { id: "p3", nama: "Brownies Lumer", desk: "Brownies cokelat lumer dengan choco chip, dalam wadah.", harga: 17000, foto: "dapoer-3.jpg" }
+    ]
   }
   /* Untuk UMKM berikutnya: beri koma setelah } di atas, lalu salin blok { ... } di atas dan ubah isinya. */
 ];
@@ -341,7 +365,7 @@ function tampilNota() {
   <div class="nota">
     <h3>Cara Pembayaran ke ${esc(u.nama)}</h3>
     <ol class="pt">${(u.petunjuk || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    ${(u.rekening || []).map((r, i) => `<div class="rek"><div><small>${esc(r.bank)} · a.n. ${esc(r.atasNama)}</small><b>${esc(r.noRek)}</b></div><button class="cp" data-c="${i}">Salin</button></div>`).join('')}
+    ${(u.rekening || []).map((r, i) => `<div class="rek"><div><small>${esc(r.bank)}${r.atasNama ? ' · a.n. ' + esc(r.atasNama) : ''}</small><b>${esc(r.noRek)}</b></div><button class="cp" data-c="${i}">Salin</button></div>`).join('')}
     ${u.qris ? `<div class="qris" id="qr"><img src="${esc(u.qris)}" alt="QRIS ${esc(u.nama)}"></div>` : ''}
     <button class="btn sec" id="cpTot" style="margin-top:12px">Salin jumlah transfer (${rp(t.total)})</button>
   </div>
